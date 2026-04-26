@@ -1,0 +1,10 @@
+**/__pycache__
+.env
+.ruff_cache
+.venv
+.mypy_cache
+.pytest_cache
+*.egg-info
+backend/.vscode
+*.db
+*.session

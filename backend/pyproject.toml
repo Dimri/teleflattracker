@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "teleflattracker"
+version = "0.0.0"
+description = "Project to create a database from Telegram meesages containing data on flat/apartment available on rent."
+authors = [{ name = "Sudhanshu Dimri", email = "hhsudhanshudimri@gmail.com" }]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "emoji>=2.14.1",
+    "fastapi[standard]>=0.115.12",
+    "openai>=1.78.0",
+    "pandas>=2.0.3",
+    "sqlalchemy>=2.0.40",
+    "telethon>=1.40.0",
+    "aiosqlite>=0.20.0",
+    "tqdm>=4.67.1",
+    "aiolimiter>=1.2.1",
+    "uvicorn>=0.33.0",
+    "cryptg>=0.5.2",
+    "pytest-asyncio>=1.3.0",
+    "pytest>=9.0.2",
+]
+
+[project.optional-dependencies]
+dev = [ 
+    "pytest-cov>=5.0.0",
+    "pandas-stubs>=2.0.2.230605",
+    "pytest>=8.3.5",
+    "ruff>=0.11.8",
+    "pytest-asyncio>=0.24.0",
+    "mypy>=1.14.1",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 150
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
